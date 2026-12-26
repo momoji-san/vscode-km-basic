@@ -58,8 +58,8 @@ Visual Basicの`.bas`が優先して認識されています。右下の`Visual 
 - タスク一覧から`KM-BASIC: 実行 (Type P)` … Type Pで実行
 
 さらに、
-[examples/keybindings.json](examples/keybindings.json)の内容を
-`Preferences: Open Keyboard Shortcuts (JSON)`に追加すると、
+[examples/keybindings.json](examples/keybindings.json)の内容を、 VS Codeで`Ctrl+Shift+P`を押し、
+`Preferences: Open Keyboard Shortcuts (JSON)`で追加すると、
 `.BAS`編集中だけ`F4`でType PU、`Shift+F4`でType P実行になります。
 MachiKaniaの実機のF4キーと同じ感覚で使えます。
 
