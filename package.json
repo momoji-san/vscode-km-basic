@@ -1,0 +1,58 @@
+{
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "km-basic",
+        "path": "./syntaxes/km-basic.tmLanguage.json",
+        "scopeName": "source.km-basic"
+      }
+    ],
+    "languages": [
+      {
+        "aliases": [
+          "KM-BASIC",
+          "MachiKania BASIC",
+          "km-basic"
+        ],
+        "configuration": "./language-configuration.json",
+        "extensions": [
+          ".bas",
+          ".BAS"
+        ],
+        "id": "km-basic"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "km-basic",
+        "path": "./snippets/km-basic.json"
+      }
+    ]
+  },
+  "description": "Syntax highlighting and snippets for MachiKania KM-BASIC (.BAS) files",
+  "displayName": "KM-BASIC (MachiKania)",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "name": "km-basic",
+  "publisher": "momoji",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/momoji-san/vscode-km-basic.git"
+  },
+  "homepage": "https://github.com/momoji-san/vscode-km-basic",
+  "bugs": {
+    "url": "https://github.com/momoji-san/vscode-km-basic/issues"
+  },
+  "keywords": [
+    "MachiKania",
+    "KM-BASIC",
+    "BASIC",
+    "syntax highlighting"
+  ]
+}

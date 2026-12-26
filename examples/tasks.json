@@ -1,0 +1,50 @@
+{
+    "tasks": [
+        {
+            "args": [
+                "${workspaceFolder}/kmbasic.py",
+                "${file}"
+            ],
+            "command": "py",
+            "detail": "開いている .BAS を kmbasic.py (Type PU) で実行",
+            "group": {
+                "isDefault": true,
+                "kind": "build"
+            },
+            "label": "KM-BASIC: 実行 (Type PU)",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "clear": true,
+                "panel": "shared",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "type": "shell"
+        },
+        {
+            "args": [
+                "${workspaceFolder}/kmbasic.py",
+                "${file}",
+                "--mode",
+                "P"
+            ],
+            "command": "py",
+            "detail": "開いている .BAS を kmbasic.py (Type P) で実行",
+            "group": "build",
+            "label": "KM-BASIC: 実行 (Type P)",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "clear": true,
+                "panel": "shared",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "type": "shell"
+        }
+    ],
+    "version": "2.0.0"
+}

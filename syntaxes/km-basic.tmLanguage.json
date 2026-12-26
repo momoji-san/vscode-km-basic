@@ -1,0 +1,388 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "KM-BASIC",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#line-number"
+    },
+    {
+      "include": "#label-definition"
+    },
+    {
+      "include": "#method-definition"
+    },
+    {
+      "include": "#class-declaration"
+    },
+    {
+      "include": "#label-reference"
+    },
+    {
+      "include": "#static-method-call"
+    },
+    {
+      "include": "#method-call"
+    },
+    {
+      "include": "#property-access"
+    },
+    {
+      "include": "#constant"
+    },
+    {
+      "include": "#builtin-function-suffixed"
+    },
+    {
+      "include": "#builtin-function"
+    },
+    {
+      "include": "#control-keyword"
+    },
+    {
+      "include": "#declaration-keyword"
+    },
+    {
+      "include": "#statement-keyword"
+    },
+    {
+      "include": "#logical-operator"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#variable-suffixed"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "builtin-function": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:ABS|ANALOG|ARGS|ASC|CORETIMER|CREAD|DATAADDRESS|DRAWCOUNT|EXEC|FEOF|FGET|FGETC|FINFO|FLEN|FOPEN|FPUT|FPUTC|FREMOVE|FRENAME|FSEEK|FUNCADDRESS|GCOLOR|GOSUB|I2CERROR|I2CREAD|IN|IN8H|IN8L|IN16|INKEY|INT|KEYS|LEN|MKDIR|MUSIC|NOT|PEEK|PEEK16|PEEK32|PLAYWAVE|READ|READKEY|RND|SERIALIN|SETDIR|SGN|SPIREAD|STRCMP|STRNCMP|SYSTEM|TCPACCEPT|TCPCLIENT|TCPCLOSE|TCPRECEIVE|TCPSEND|TCPSERVER|TCPSTATUS|TIMER|TLSCLIENT|TVRAM|VAL|WIFIERR)(?=\\s*\\()",
+          "name": "support.function.builtin.km-basic"
+        }
+      ]
+    },
+    "builtin-function-suffixed": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:ARGS[$#]|CHR\\$|DEC\\$|DNS\\$|FFIND\\$|FINFO\\$|FINPUT\\$|FLOAT[$#]|GETDIR\\$|GETTIME\\$|GOSUB[$#]|HEX\\$|IFCONFIG\\$|INPUT\\$|READ\\$|SPRINTF\\$|STRFTIME\\$|SYSTEM\\$|VAL#|WIFIERR\\$|ACOS#|ASIN#|ATAN#|ATAN2#|CEIL#|COS#|COSH#|EXP#|FABS#|FLOOR#|FMOD#|LOG#|LOG10#|MODF#|NOT#|POW#|RND#|SIN#|SINH#|SQRT#|TAN#|TANH#)(?=\\s*\\()",
+          "name": "support.function.builtin.km-basic"
+        }
+      ]
+    },
+    "class-declaration": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.class.km-basic"
+            },
+            "2": {
+              "name": "entity.name.type.class.km-basic"
+            }
+          },
+          "match": "(?i)\\b(USECLASS)\\s+([A-Za-z_][A-Za-z0-9_]*(?:\\s*,\\s*[A-Za-z_][A-Za-z0-9_]*)*)"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "keyword.operator.new.km-basic"
+            },
+            "2": {
+              "name": "entity.name.type.class.km-basic"
+            }
+          },
+          "match": "(?i)\\b(NEW)\\s*\\(\\s*([A-Za-z_][A-Za-z0-9_]*)"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.option.km-basic"
+            },
+            "2": {
+              "name": "support.constant.option.km-basic"
+            }
+          },
+          "match": "(?i)\\b(OPTION)\\s+(CLASSCODE)\\b"
+        }
+      ]
+    },
+    "comment": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![A-Za-z0-9_])REM(?![A-Za-z0-9_]).*$",
+          "name": "comment.line.rem.km-basic"
+        }
+      ]
+    },
+    "constant": {
+      "patterns": [
+        {
+          "match": "(?i)\\bPI#(?![A-Za-z0-9_])",
+          "name": "constant.language.km-basic"
+        }
+      ]
+    },
+    "control-keyword": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:IF|THEN|ELSE|ELSEIF|ENDIF|FOR|TO|STEP|NEXT|DO|LOOP|WHILE|WEND|UNTIL|BREAK|CONTINUE|GOTO|GOSUB|RETURN|END|STOP|INTERRUPT)\\b",
+          "name": "keyword.control.km-basic"
+        }
+      ]
+    },
+    "declaration-keyword": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:USEVAR|VAR|DIM|USECLASS|FIELD|STATIC|METHOD|PUBLIC|PRIVATE|OPTION|CLASSCODE|LABEL|DATA|CDATA)\\b",
+          "name": "storage.type.km-basic"
+        }
+      ]
+    },
+    "label-definition": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.label.km-basic"
+            },
+            "2": {
+              "name": "entity.name.label.km-basic"
+            }
+          },
+          "match": "(?i)\\b(LABEL)\\s+([A-Za-z_][A-Za-z0-9_]*)"
+        }
+      ]
+    },
+    "label-reference": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "keyword.control.goto.km-basic"
+            },
+            "2": {
+              "name": "entity.name.label.km-basic"
+            }
+          },
+          "match": "(?i)\\b(GOTO|GOSUB|RESTORE|SOUND)\\s+([A-Za-z_][A-Za-z0-9_]*)"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "support.function.builtin.km-basic"
+            },
+            "2": {
+              "name": "entity.name.label.km-basic"
+            }
+          },
+          "match": "(?i)\\b(GOSUB[$#]?|DATAADDRESS|FUNCADDRESS)\\s*\\(\\s*([A-Za-z_][A-Za-z0-9_]*)"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "keyword.control.interrupt.km-basic"
+            },
+            "2": {
+              "name": "support.constant.interrupt.km-basic"
+            },
+            "3": {
+              "name": "entity.name.label.km-basic"
+            }
+          },
+          "match": "(?i)\\b(INTERRUPT)\\s+(TIMER|DRAWCOUNT|KEYS|INKEY|MUSIC|WAVE|CORETIMER)\\s*,\\s*([A-Za-z_][A-Za-z0-9_]*)"
+        }
+      ]
+    },
+    "line-number": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "constant.numeric.line-number.km-basic"
+            }
+          },
+          "match": "^\\s*(\\d+)(?=\\s+\\S)"
+        }
+      ]
+    },
+    "logical-operator": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:AND|OR|XOR)\\b",
+          "name": "keyword.operator.logical.km-basic"
+        }
+      ]
+    },
+    "method-call": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "variable.other.object.km-basic"
+            },
+            "2": {
+              "name": "punctuation.separator.dot-access.km-basic"
+            },
+            "3": {
+              "name": "entity.name.function.method.km-basic"
+            }
+          },
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*[$#]?)(\\.)([A-Za-z_][A-Za-z0-9_]*[$#]?)(?=\\s*\\()"
+        }
+      ]
+    },
+    "method-definition": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.method.km-basic"
+            },
+            "2": {
+              "name": "entity.name.function.method.km-basic"
+            }
+          },
+          "match": "(?i)\\b(METHOD)\\s+([A-Za-z_][A-Za-z0-9_]*[$#]?)"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\b0[xX][0-9A-Fa-f]+\\b|\\$[0-9A-Fa-f]+\\b|&[Hh][0-9A-Fa-f]+\\b",
+          "name": "constant.numeric.hex.km-basic"
+        },
+        {
+          "match": "\\b\\d+\\.\\d+(?:[eE][+-]?\\d+)?\\b|\\b\\d+[eE][+-]?\\d+\\b",
+          "name": "constant.numeric.float.km-basic"
+        },
+        {
+          "match": "\\b\\d+\\b",
+          "name": "constant.numeric.decimal.km-basic"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "<=|>=|!=|==|<|>|=",
+          "name": "keyword.operator.comparison.km-basic"
+        },
+        {
+          "match": "<<|>>|[-+*/%]",
+          "name": "keyword.operator.arithmetic.km-basic"
+        },
+        {
+          "match": "&(?![Hh][0-9A-Fa-f])",
+          "name": "keyword.operator.address.km-basic"
+        }
+      ]
+    },
+    "property-access": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "variable.other.object.km-basic"
+            },
+            "2": {
+              "name": "punctuation.separator.dot-access.km-basic"
+            },
+            "3": {
+              "name": "variable.other.property.km-basic"
+            }
+          },
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*[$#]?)(\\.)([A-Za-z_][A-Za-z0-9_]*[$#]?)\\b"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "::|:",
+          "name": "punctuation.separator.statement.km-basic"
+        },
+        {
+          "match": "[,;]",
+          "name": "punctuation.separator.comma.km-basic"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parentheses.km-basic"
+        }
+      ]
+    },
+    "statement-keyword": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:ALIGN4|BGCOLOR|BOXFILL|CALL|CIRCLE|CIRCLEFILL|CLEAR|CLS|COLOR|CORETIMER|CURSOR|DELAYMS|DELAYUS|DELETE|DRAWCOUNT|EXEC|FCLOSE|FILE|FGET|FOPEN|FPRINT|FPUT|FPUTC|FREMOVE|FRENAME|FSEEK|GCLS|GCOLOR|GPALETTE|GPRINT|I2C|I2CREADDATA|I2CWRITE|I2CWRITEDATA|IDLE|LET|LINE|MKDIR|MUSIC|NTP|OUT|OUT8H|OUT8L|OUT16|PALETTE|PCG|PLAYWAVE|POINT|POKE|POKE16|POKE32|PRINT|PSET|PUTBMP|PWM|RESTORE|SCROLL|SERIAL|SERIALOUT|SETDIR|SETTIME|SOUND|SPI|SPIREADDATA|SPISWAPDATA|SPIWRITE|SPIWRITEDATA|SYSTEM|TCPCLIENT|TCPCLOSE|TCPRECEIVE|TCPSEND|TCPSERVER|TIMER|TLSCLIENT|USEGRAPHIC|USEPCG|USETIMER|WAIT|WIDTH)\\b",
+          "name": "keyword.other.statement.km-basic"
+        }
+      ]
+    },
+    "static-method-call": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "entity.name.type.class.km-basic"
+            },
+            "2": {
+              "name": "punctuation.separator.scope-resolution.km-basic"
+            },
+            "3": {
+              "name": "entity.name.function.method.km-basic"
+            }
+          },
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(::)([A-Za-z_][A-Za-z0-9_]*[$#]?)(?=\\s*\\()"
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"|$",
+          "name": "string.quoted.double.km-basic",
+          "patterns": [
+            {
+              "match": "\\\\(?:[rnt\\\\]|X[0-9A-Fa-f]{2}|x[0-9A-Fa-f]{2})",
+              "name": "constant.character.escape.km-basic"
+            },
+            {
+              "match": "%[-+ 0#]*\\d*(?:\\.\\d+)?[diouxXeEfFgGcs%]",
+              "name": "constant.other.placeholder.km-basic"
+            }
+          ]
+        }
+      ]
+    },
+    "variable-suffixed": {
+      "patterns": [
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\$(?![A-Za-z0-9_])",
+          "name": "variable.other.string.km-basic"
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*#(?![A-Za-z0-9_])",
+          "name": "variable.other.float.km-basic"
+        }
+      ]
+    }
+  },
+  "scopeName": "source.km-basic"
+}

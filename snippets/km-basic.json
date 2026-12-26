@@ -1,0 +1,72 @@
+{
+  "DO LOOP": {
+    "body": [
+      "DO",
+      "\t$0",
+      "LOOP"
+    ],
+    "description": "DO / LOOP",
+    "prefix": "do"
+  },
+  "FOR loop": {
+    "body": [
+      "FOR ${1:I}=${2:0} TO ${3:9}",
+      "\t$0",
+      "NEXT"
+    ],
+    "description": "FOR ... TO / NEXT loop",
+    "prefix": "for"
+  },
+  "IF ELSE block": {
+    "body": [
+      "IF ${1:condition} THEN",
+      "\t$2",
+      "ELSE",
+      "\t$0",
+      "ENDIF"
+    ],
+    "description": "IF ... THEN / ELSE / ENDIF block",
+    "prefix": "ifelse"
+  },
+  "IF block": {
+    "body": [
+      "IF ${1:condition} THEN",
+      "\t$0",
+      "ENDIF"
+    ],
+    "description": "IF ... THEN / ENDIF block",
+    "prefix": "if"
+  },
+  "Subroutine": {
+    "body": [
+      "LABEL ${1:NAME}",
+      "\t$0",
+      "RETURN"
+    ],
+    "description": "LABEL subroutine with RETURN",
+    "prefix": "sub"
+  },
+  "USEGRAPHIC": {
+    "body": [
+      "USEGRAPHIC"
+    ],
+    "description": "Enable graphic commands",
+    "prefix": "usegraphic"
+  },
+  "USEVAR": {
+    "body": [
+      "USEVAR ${1:NAME}"
+    ],
+    "description": "Declare long variable names",
+    "prefix": "usevar"
+  },
+  "WHILE loop": {
+    "body": [
+      "WHILE ${1:condition}",
+      "\t$0",
+      "WEND"
+    ],
+    "description": "WHILE / WEND loop",
+    "prefix": "while"
+  }
+}

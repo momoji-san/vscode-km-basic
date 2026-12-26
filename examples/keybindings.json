@@ -1,0 +1,14 @@
+[
+    {
+        "args": "KM-BASIC: 実行 (Type PU)",
+        "command": "workbench.action.tasks.runTask",
+        "key": "f4",
+        "when": "editorTextFocus && editorLangId == km-basic"
+    },
+    {
+        "args": "KM-BASIC: 実行 (Type P)",
+        "command": "workbench.action.tasks.runTask",
+        "key": "shift+f4",
+        "when": "editorTextFocus && editorLangId == km-basic"
+    }
+]

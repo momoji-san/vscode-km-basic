@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "*.BAS": "km-basic",
+        "*.bas": "km-basic"
+    }
+}
