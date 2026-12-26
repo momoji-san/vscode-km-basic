@@ -10,12 +10,12 @@ MachiKaniaのKM-BASIC（`.BAS`ファイル）用のVS Code拡張です。
    `km-basic-0.1.0.vsix`をダウンロードします。
 2. VS Codeで`Ctrl+Shift+P`を押し、`Extensions: Install from VSIX...`を選んで
    ダウンロードしたファイルを指定します。
-3. 再読み込みを求められたら、VS Codeを開き直します。
+3. 再起動を求められたら、VS Codeを開き直します。
 
 `.BAS`を開いて右下が`Visual Basic`になっている場合は、VS Code標準の
-Visual Basicが`.bas`を先に取っています。右下の`Visual Basic`をクリックし、
+Visual Basicの`.bas`が優先して認識されています。右下の`Visual Basic`をクリックし、
 `Configure File Association for '.BAS'...`を選んでから`KM-BASIC`を選んでください。
-作業フォルダの`.vscode/settings.json`に次を書いても同じです
+作業フォルダの`.vscode/settings.json`に次を書いても良いです
 （[examples/settings.json](examples/settings.json)）。
 
 ```json
