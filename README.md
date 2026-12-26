@@ -66,6 +66,8 @@ MachiKaniaの実機のF4キーと同じ感覚で使えます。
 ## おすすめ設定（任意）
 
 KM-BASICのファイルだけインデントを半角スペース1つにする例です。
+`Ctrl+Shift+P`でコマンドパレットを開き、`Preferences: Open User Settings (JSON)`を選ぶ  
+開いた`settings.json`の一番外側の{ }の中に、下記を追加
 
 ```json
 "[km-basic]": {
