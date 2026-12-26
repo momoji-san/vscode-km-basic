@@ -1,0 +1,54 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: ["package.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Get version
+        id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Check existing release
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.version.outputs.version }}" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Package VSIX
+        if: steps.check.outputs.exists == 'false'
+        run: npx -y @vscode/vsce package --out "km-basic-${{ steps.version.outputs.version }}.vsix"
+
+      - name: Create release
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk '/^## /{n++} n==1' CHANGELOG.md > release-notes.md
+          {
+            echo ""
+            echo "インストールは \`km-basic-${{ steps.version.outputs.version }}.vsix\` をダウンロードして、VS Codeの \`Extensions: Install from VSIX...\` で指定してください。"
+          } >> release-notes.md
+          gh release create "v${{ steps.version.outputs.version }}" \
+            "km-basic-${{ steps.version.outputs.version }}.vsix" \
+            --title "KM-BASIC (MachiKania) ${{ steps.version.outputs.version }}" \
+            --notes-file release-notes.md
