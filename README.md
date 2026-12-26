@@ -45,9 +45,9 @@ Visual Basicの`.bas`が優先して認識されています。右下の`Visual 
 
 動作確認用の[examples/SAMPLE.BAS](examples/SAMPLE.BAS)も入っています。
 
-## kmbasic.pyで実行する（任意）
+## kmbasic.pyで実行する
 
-PC版KM-BASICインタプリタ
+別途公開している PC版 KM-BASICインタプリタ
 [kmbasic-emu](https://github.com/momoji-san/kmbasic-emu)と組み合わせると、
 開いている`.BAS`をVS Codeからそのまま実行できます。
 
