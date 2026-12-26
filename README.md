@@ -13,7 +13,7 @@ MachiKaniaのKM-BASIC（`.BAS`ファイル）用のVS Code拡張です。
 3. 再起動を求められたら、VS Codeを開き直します。
 
 `.BAS`を開いて右下が`Visual Basic`になっている場合は、VS Code標準の
-Visual Basicの`.bas`が優先して認識されています。右下の`Visual Basic`をクリックし、
+Visual Basicの`.bas`が優先して認識されています。右下の`Visual Basic`(言語モードの選択) をクリックし、
 `Configure File Association for '.BAS'...`を選んでから`KM-BASIC`を選んでください。
 作業フォルダの`.vscode/settings.json`に次を書いても良いです
 （[examples/settings.json](examples/settings.json)）。
