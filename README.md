@@ -52,15 +52,16 @@ Visual Basicの`.bas`が優先して認識されています。右下の`Visual 
 開いている`.BAS`をVS Codeからそのまま実行できます。
 
 [examples/tasks.json](examples/tasks.json)を作業フォルダの
-`.vscode/tasks.json`に置くと（`kmbasic.py`が作業フォルダ直下にある前提）、
+`.vscode/tasks.json`に置くと下記が可能です。（`kmbasic.py`が作業フォルダ直下にある前提）
 
 - `Ctrl+Shift+B` … Type PUで実行
 - タスク一覧から`KM-BASIC: 実行 (Type P)` … Type Pで実行
 
+さらに、
 [examples/keybindings.json](examples/keybindings.json)の内容を
 `Preferences: Open Keyboard Shortcuts (JSON)`に追加すると、
 `.BAS`編集中だけ`F4`でType PU、`Shift+F4`でType P実行になります。
-実機MachiKaniaのF4キーと同じ感覚で使えます。
+MachiKaniaの実機のF4キーと同じ感覚で使えます。
 
 ## おすすめ設定（任意）
 
