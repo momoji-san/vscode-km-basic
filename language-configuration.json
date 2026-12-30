@@ -24,8 +24,8 @@
   },
   "folding": {
     "markers": {
-      "start": "^\\s*(?:[Ii][Ff]\\b.*\\b[Tt][Hh][Ee][Nn]\\s*$|[Ff][Oo][Rr]\\b|[Ww][Hh][Ii][Ll][Ee]\\b|[Dd][Oo]\\b)",
-      "end": "^\\s*(?:[Ee][Nn][Dd][Ii][Ff]\\b|[Nn][Ee][Xx][Tt]\\b|[Ww][Ee][Nn][Dd]\\b|[Ll][Oo][Oo][Pp]\\b)"
+      "start": "^\\s*(?:[Rr][Ee][Mm]\\s*#region\\b|[Ii][Ff]\\b.*\\b[Tt][Hh][Ee][Nn]\\s*$|[Ff][Oo][Rr]\\b.*$|[Ww][Hh][Ii][Ll][Ee]\\b.*$|[Dd][Oo]\\b.*$)",
+      "end": "^\\s*(?:[Rr][Ee][Mm]\\s*#endregion\\b|[Ee][Nn][Dd][Ii][Ff]\\b|[Nn][Ee][Xx][Tt]\\b|[Ww][Ee][Nn][Dd]\\b|[Ll][Oo][Oo][Pp]\\b)"
     }
   },
   "indentationRules": {

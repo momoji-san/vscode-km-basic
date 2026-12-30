@@ -40,7 +40,7 @@
   },
   "name": "km-basic",
   "publisher": "momoji",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/momoji-san/vscode-km-basic.git"
